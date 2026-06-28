@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "cobweb_alert",
+	"version": "${version}",
+	"name": "Cobweb Alert Mod",
+	"description": "Cobwebs turn red while any player or mob is trapped inside them. Client-side only.",
+	"authors": [
+		"You"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/modid/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.cobwebalert.CobwebAlertClient"
+		]
+	},
+	"mixins": [],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
