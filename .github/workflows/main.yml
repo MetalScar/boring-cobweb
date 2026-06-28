@@ -1,0 +1,27 @@
+name: build
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+
+      - name: setup jdk
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'microsoft'
+
+      - name: make gradle wrapper executable
+        run: chmod +x cobweb-fresh/gradlew
+
+      - name: build
+        run: cd cobweb-fresh && ./gradlew build
+
+      - name: upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobweb-alert-jar
+          path: cobweb-fresh/build/libs/*-1.0.0.jar
